@@ -11,13 +11,13 @@
 
 ## 1. THE SHORT WAY
 
-In your futur server, with Docker installed, execute:
+On your future server, with Docker installed, execute:
 
     docker run -d --name dotclear -p 80:80 -v dotclear:/var/www/dotclear jcpd/docker-dotclear
 
-or with Docker compose installed, execute:
+or with Docker Compose installed, execute:
 
-    curl -fsSL -o docker-compose.yaml https://raw.githubusercontent.com/JcDenis/docker-dotclear/refs/heads/master/docker-compose.yaml && docker-compose up -d
+    curl -fsSL -o docker-compose.yaml https://raw.githubusercontent.com/JcDenis/docker-dotclear/refs/heads/master/docker-compose.yaml && docker compose up -d
 
 
 
@@ -35,11 +35,11 @@ tool allowing anyone to publish on the web, regardless of their technical skills
 ## 3. WHAT IS DOCKER-DOTCLEAR
 
 This repository contains all features to build or run Dotclear on a Docker environment.
-It is hightly based on work from [darknao](https://github.com/darknao/docker-dotclear).
+It is highly based on work from [darknao](https://github.com/darknao/docker-dotclear).
 
 * Dotclear docker images are available at [Docker hub](https://hub.docker.com/r/jcpd/docker-dotclear) or [Github registry](https://github.com/JcDenis/docker-dotclear/pkgs/container/docker-dotclear)
 * Dotclear docker sources are available at [Github repository](https://github.com/JcDenis/docker-dotclear)
-* Dotclear docker helps (french) are available at [Doclear Watch Blog](https://docker.dotclear.watch)
+* Dotclear docker helps (french) are available at [Dotclear Watch Blog](https://docker.dotclear.watch)
 
 
 ### 3.1 TAGS
@@ -47,9 +47,9 @@ It is hightly based on work from [darknao](https://github.com/darknao/docker-dot
 Docker images are based on __Alpine Linux OS, Nginx server and PHP-FPM language__. 
 Image tags are composed of Dotclear version or release type:
 
-* x.x : A given Dotclear version (ex: 2.31.1)
+* x.y.z : A given Dotclear version (ex: 2.40.1)
 * latest : The latest stable Dotclear release
-* testing: The latest dev of Dotclear stable branch
+* testing : The latest dev of Dotclear stable branch
 * dev : A Dotclear unstable (nightly) release
 
 
@@ -59,30 +59,30 @@ Clone this repository:
 
     git clone https://github.com/JcDenis/docker-dotclear.git
 
-To build image from stable canal, from the Dokerfile path, execute:
+To build image from stable channel, from the Dockerfile path, execute:
 
     docker build -t dotclear:latest --build-arg CANAL=stable .
 
-Or to build image from testing canal, from the Dokerfile path, execute:
+Or to build image from testing channel, from the Dockerfile path, execute:
 
     docker build -t dotclear:testing --build-arg CANAL=testing .
 
-Or to build image from unstable canal, from the Dokerfile path, execute:
+Or to build image from unstable channel, from the Dockerfile path, execute:
 
     docker build -t dotclear:dev --build-arg CANAL=unstable .
 
 Builds should support:
 
 * postgresql and mysql and sqlite database
-* linux/386,linux/amd64,linux/arm/v6,linux/arm/v7,linux/arm64/v8,linux/ppc64le,linux/s390x (and more) plateforms
+* linux/386,linux/amd64,linux/arm/v6,linux/arm/v7,linux/arm64/v8,linux/ppc64le,linux/s390x platforms (no linux/arm/v6 for dev image)
 * docker container healthcheck
 
 
 ### 3.3 DOCKER
 
-#### 3.3.1 Exemple of a docker compose file with a mariadb database
+#### 3.3.1 Example of a docker compose file with a mariadb database
 
-Create and edit a **docker-compose.yaml** file and put into it this contents :
+Create and edit a **docker-compose.yaml** file and put this content into it:
 
     services:
       # MYSQL database service
@@ -118,14 +118,14 @@ Create and edit a **docker-compose.yaml** file and put into it this contents :
           dc_db: # MYSQL database service
             condition: service_healthy # Waiting for database ready
         environment:
-          # These variables are only used for first install, see inc/config.php
+          # These variables are only used for first install, then see /var/www/dotclear/config.php
           DC_DBDRIVER: mysqlimb4 # MYSQL full UTF-8
           DC_DBHOST: dc_db # MYSQL database service
           DC_DBNAME: dotclear_db # MYSQL_DATABASE
           DC_DBUSER: dotclear_user # MYSQL_USER 
           DC_DBPASSWORD: dotclear_pwd # MYSQL_PASSWORD 
           DC_DBPREFIX: dc_ # Database tables prefix
-          DC_ADMINMAILFROM: contact@exemple.com # Dotclear mail from
+          DC_ADMINMAILFROM: contact@example.com # Dotclear mail from
     
     volumes:
       dc_app: # NGINX (dotclear) volume
@@ -135,17 +135,17 @@ Create and edit a **docker-compose.yaml** file and put into it this contents :
 
 Then execute:
 
-    docker-compose up -d
+    docker compose up -d
 
-Dotclear is now available on your server host at http://locahost/
-On first run Dotclear does its installation process and ask you to create a first user.
-On first run you should wait that container download and install required version of Dotclear,
-this may takes a while...
+Dotclear is now available on your server host at http://localhost/
+On first run, Dotclear does its installation process and asks you to create a first user.
+On first run, you should wait for the container to copy and install Dotclear,
+this may take a while...
 
 
-#### 3.3.2 Exemple of a docker compose file with an SQLite database and a single container
+#### 3.3.2 Example of a docker compose file with an SQLite database and a single container
 
-Create and edit a **docker-compose.yaml** file and put into it this contents :
+Create and edit a **docker-compose.yaml** file and put this content into it:
 
     services:
       dotclear:
@@ -158,21 +158,21 @@ Create and edit a **docker-compose.yaml** file and put into it this contents :
           - 80:80
         environment:
           DC_DBDRIVER: sqlite
-          DC_DBNAME: \var\www\dotclear\sqlite.db
-          DC_ADMINMAILFROM: contact@exemple.com
+          DC_DBNAME: /var/www/dotclear/sqlite.db
+          DC_ADMINMAILFROM: contact@example.com
 
 Then execute:
 
-    docker-compose up -d
+    docker compose up -d
 
 
 #### 3.3.3 Direct docker run without docker compose
 
-Exemple with a simple docker command :
+Example with a simple docker command:
 
-    docker run -d --name dotclear -p 80:80 -v dotclear:/var/www/dotclear -e DC_DBDRIVER=sqlite -e DC_DBNAME=/var/www/dotclear/sqlite.db -e DC_ADMINMAILFROM=contact@exemple.com jcpd/docker-dotclear:latest
+    docker run -d --name dotclear -p 80:80 -v dotclear:/var/www/dotclear -e DC_DBDRIVER=sqlite -e DC_DBNAME=/var/www/dotclear/sqlite.db -e DC_ADMINMAILFROM=contact@example.com jcpd/docker-dotclear:latest
 
-SQLite database will be stored in folder \var\www\dotclear
+SQLite database will be stored in folder /var/www/dotclear
 
 
 ### 3.4 BLOG
@@ -195,9 +195,9 @@ you must use the _blog_id_ with the trailing slash in blog URL setting like http
 
 __Web server configuration__
 
-To customized web server configuration for subfolders, edit:
+To customize web server configuration for subfolders, edit:
 
-> /var/www/dotclear/app/servers/subfolder.conf
+> /var/www/dotclear/servers/subfolder.conf
 
 Original contents looks like:
 
@@ -225,9 +225,9 @@ you must use the _blog_id_ as subdomain in blog URL setting like http://blog_id.
 
 __Web server configuration__
 
-To customized web server configuration for subdomains, edit:
+To customize web server configuration for subdomains, edit:
 
-> /var/www/dotclear/app/servers/subdomain.conf
+> /var/www/dotclear/servers/subdomain.conf
 
 Original contents looks like:
 
@@ -246,7 +246,7 @@ Original contents looks like:
 
 #### 3.4.3 Non standard configuration
 
-Setup nginx server configuration (see bellow):
+Set up nginx server configuration (see above):
 
  * adapt _/var/www/dotclear/servers/*.conf_ to your needs
  
@@ -282,11 +282,61 @@ Default root path of this image structure is in __/var/www/dotclear__ with sub f
 
 ### 3.6 UPGRADE
 
-To upgrade Dotclear to next version it is recommanded to pull latest image and restart the docker container:
+To upgrade Dotclear to next version it is recommended to pull latest image and restart the docker container:
 
-    docker pull jcpd/docker-dotclear:latest && docker compose up -d
+    docker compose pull && docker compose up -d
 
-or use Dotclear buitin update system but themes wiil not be updated.
+or use Dotclear builtin update system, but themes will not be updated.
+
+
+### 3.7 HTTPS AND CERTIFICATES
+
+These images only serve HTTP on port 80, they do not manage certificates.
+To serve blogs over HTTPS, put a reverse proxy in front of the Dotclear container:
+it gets and renews certificates (Let's Encrypt) and forwards requests to Dotclear in HTTP.
+
+Example with [Nginx Proxy Manager](https://nginxproxymanager.com/), add it to your **docker-compose.yaml**
+and remove the `ports` of the Dotclear service (only the proxy is exposed):
+
+    services:
+      proxy:
+        image: jc21/nginx-proxy-manager:latest
+        container_name: proxy
+        restart: unless-stopped
+        ports:
+          - 80:80   # HTTP
+          - 443:443 # HTTPS
+          - 81:81   # Proxy administration
+        volumes:
+          - proxy_data:/data
+          - proxy_letsencrypt:/etc/letsencrypt
+
+      dc_app:
+        image: jcpd/docker-dotclear:latest
+        # no ports here
+        ...
+
+    volumes:
+      proxy_data:
+      proxy_letsencrypt:
+
+Then in Nginx Proxy Manager administration (http://your_server:81/):
+
+ * add a _Proxy Host_ with your domain name, scheme `http`, forward hostname `dc_app` (the Dotclear service name) and port `80`,
+ * in its _SSL_ tab, request a new Let's Encrypt certificate and check _Force SSL_.
+
+With subdomains configuration, add one proxy host by blog subdomain,
+or use a wildcard certificate (it requires a DNS challenge).
+
+Then tell Dotclear it is behind a reverse proxy, so it uses the `X-Forwarded-Proto` header
+sent by the proxy to build its URLs in HTTPS. Edit _/var/www/dotclear/config.php_ and add:
+
+    define('DC_REVERSE_PROXY', true);
+
+Finally, set each _Blog URL_ in HTTPS (ex: https://domain.tld/default/), see 3.4.
+
+Any other reverse proxy (Traefik, Caddy, a host Nginx…) works the same way,
+as long as it sends `X-Forwarded-For` and `X-Forwarded-Proto` headers.
 
 
 ## 4. TODO
@@ -297,9 +347,9 @@ or use Dotclear buitin update system but themes wiil not be updated.
 
 ## 5. SECURITY
 
-* Nginx master process runs as root and set uid/gid to user www
-* PHP-FPM master process runs as root and set uid/gid to user www
-* Docker image entrypoint runs as root and set runuser to www at its end
+* Nginx master process runs as root and sets uid/gid to user www
+* PHP-FPM master process runs as root and sets uid/gid to user www
+* Docker image entrypoint runs as root and sets runuser to www at its end
 * Dotclear application files are chown to user www
 
 For security report see [SECURITY file](/SECURITY.md) or open a ticket on github repository.
@@ -313,7 +363,7 @@ You can submit a pull request, or feel free to use any other way you'd prefer.
 
 ## 7. LICENSES
 
-Many licenses are involved in there, from files in repository to those from softwares used in final Docker image.
+Many licenses are involved in there, from files in repository to those from software used in final Docker image.
 
 
 ### 7.1 DOCKER-DOTCLEAR REPOSITORY FILES
@@ -327,9 +377,9 @@ All files in docker-dotclear repository are licensed under AGPL-3, Copyright (c)
     You should have received a copy of the GNU Affero General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-### 7.2 LINUX ALPINE
+### 7.2 ALPINE LINUX
 
-Linux Alpine operating system in these final Docker images is licensed under MIT License, Copyright (c) 2019 Natanael Copa.
+Alpine Linux operating system in these final Docker images is licensed under MIT License, Copyright (c) 2019 Natanael Copa.
 
 
 ### 7.3 NGINX
