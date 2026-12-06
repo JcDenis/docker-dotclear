@@ -216,7 +216,10 @@ jobs:
             echo "| Alpine | ${ALPINE:-unknown} |"
             echo "| Nginx | ${NGINX:-unknown} |"
             echo "| PHP | ${PHP:-unknown} |"
-            echo "| Plugin DotclearWatch | $(plugin DOTCLEARWATCH) |"
+            # DotclearWatch is in Dotclear distribution since 2.41, older version branches still add it
+            if [ -n "$(plugin DOTCLEARWATCH)" ]; then
+              echo "| Plugin DotclearWatch | $(plugin DOTCLEARWATCH) |"
+            fi
             echo "| Plugin dcLog | $(plugin DCLOG) |"
             echo "| Plugin sysInfo | $(plugin SYSINFO) |"
             echo "| Plugin TemplateHelper | $(plugin TEMPLATEHELPER) |"

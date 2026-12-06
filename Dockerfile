@@ -14,7 +14,6 @@ ARG CANAL=stable
 # Set environment variables
 ENV DC_DOCKER_CANAL=$CANAL \
     DC_DOCKER_PHP=php85 \
-    DC_DOCKER_PLUGIN_DOTCLEARWATCH=1.10.2 \
     DC_DOCKER_PLUGIN_DCLOG=1.14 \
     DC_DOCKER_PLUGIN_SYSINFO=18.0 \
     DC_DOCKER_PLUGIN_TEMPLATEHELPER=2.8 \
@@ -126,12 +125,6 @@ COPY www /var/lib/dotclear
 ##
 # Plugins
 ##
-
-# DotclearWatch
-RUN curl -fsSL -o plugin.zip "https://github.com/JcDenis/DotclearWatch/releases/download/v$DC_DOCKER_PLUGIN_DOTCLEARWATCH/plugin-DotclearWatch.zip" \
-    && mkdir -p /var/lib/dotclear/plugins/DotclearWatch \
-    && unzip -d /var/lib/dotclear/plugins plugin.zip \
-    && rm plugin.zip
 
 # dcLog
 RUN curl -fsSL -o plugin.zip "https://github.com/JcDenis/dcLog/releases/download/v$DC_DOCKER_PLUGIN_DCLOG/plugin-dcLog.zip" \

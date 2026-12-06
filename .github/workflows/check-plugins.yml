@@ -30,7 +30,6 @@ jobs:
         run: |
           # name | repository | Dockerfile variable | tag prefix | release archive ({v} = version)
           plugins='
-          DotclearWatch|JcDenis/DotclearWatch|DC_DOCKER_PLUGIN_DOTCLEARWATCH|v|plugin-DotclearWatch.zip
           dclog|JcDenis/dcLog|DC_DOCKER_PLUGIN_DCLOG|v|plugin-dcLog.zip
           sysInfo|franck-paul/sysInfo|DC_DOCKER_PLUGIN_SYSINFO||plugin-sysInfo-{v}.zip
           TemplateHelper|franck-paul/TemplateHelper|DC_DOCKER_PLUGIN_TEMPLATEHELPER||plugin-TemplateHelper-{v}.zip
