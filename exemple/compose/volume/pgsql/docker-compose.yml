@@ -35,7 +35,7 @@ services:
       DC_DBUSER: dcstable_user
       DC_DBPASSWORD: dcstable_pwd
       DC_DBPREFIX: dc_
-      DC_ADMINMAILFROM: contact@exemple.com
+      DC_ADMINMAILFROM: contact@example.com
 
 volumes:
   dcstable_db:
