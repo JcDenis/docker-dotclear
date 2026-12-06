@@ -10,7 +10,7 @@ services:
     environment:
       DC_DBDRIVER: sqlite
       DC_DBNAME: \var\www\dotclear\sqlite.db
-      DC_ADMINMAILFROM: contact@exemple.com
+      DC_ADMINMAILFROM: contact@example.com
 
 volumes:
   dcstable:

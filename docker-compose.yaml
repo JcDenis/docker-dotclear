@@ -46,7 +46,7 @@ services:
       DC_DBUSER: dotclear_user
       DC_DBPASSWORD: dotclear_pwd
       DC_DBPREFIX: dc_
-      DC_ADMINMAILFROM: contact@exemple.com
+      DC_ADMINMAILFROM: contact@example.com
     logging:
       options:
         max-size: "10m"
