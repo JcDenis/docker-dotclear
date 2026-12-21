@@ -339,6 +339,45 @@ Any other reverse proxy (Traefik, Caddy, a host Nginx…) works the same way,
 as long as it sends `X-Forwarded-For` and `X-Forwarded-Proto` headers.
 
 
+### 3.8 UPLOAD SIZE LIMIT
+
+Maximum size of uploaded files is set in the PHP configuration of the image:
+
+ * 10 MB for _latest_, _testing_ and _x.y.z_ images,
+ * 50 MB for _dev_ image, but Nginx limits requests to 32 MB, see below.
+
+To change it, create a file **uploads.ini** next to your **docker-compose.yaml** and put this content into it:
+
+    upload_max_filesize = 30M
+    post_max_size = 32M
+
+Then mount this file in the Dotclear service:
+
+    services:
+      dc_app:
+        image: jcpd/docker-dotclear:latest
+        volumes:
+          - dc_app:/var/www/dotclear
+          - ./uploads.ini:/etc/php85/conf.d/99-uploads.ini:ro
+        ...
+
+And execute:
+
+    docker compose up -d
+
+ * The path contains the PHP version of the image (here `php85` for PHP 8.5), adapt it if the image uses another one.
+ * `post_max_size` must be greater than `upload_max_filesize`.
+ * To check values in use: `docker exec dotclearphp php85 -i | grep -E "upload_max|post_max"`
+
+Nginx also limits requests to 32 MB. To go further, copy the snippet of your configuration,
+_/etc/nginx/snippets/snippets_subfolder.conf_ or _/etc/nginx/snippets/snippets_subdomain.conf_,
+change `client_max_body_size` in this copy and mount it in place of the original one, for example:
+
+          - ./snippets_subfolder.conf:/etc/nginx/snippets/snippets_subfolder.conf:ro
+
+If there is a reverse proxy in front of the container, it may have its own limit too.
+
+
 ## 4. TODO
 
 * Add better cache management. From another container or from Dotclear container.
