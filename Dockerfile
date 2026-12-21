@@ -6,7 +6,7 @@
 ##
 
 # Use fix Alpine docker release
-FROM alpine:3.25.0
+FROM alpine:3.25.1
 
 # Select Dotclear release canal (stable | unstable)
 ARG CANAL=stable
