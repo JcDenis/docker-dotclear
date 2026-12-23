@@ -14,7 +14,7 @@ ARG CANAL=stable
 # Set environment variables
 ENV DC_DOCKER_CANAL=$CANAL \
     DC_DOCKER_PHP=php85 \
-    DC_DOCKER_PLUGIN_DCLOG=1.14 \
+    DC_DOCKER_PLUGIN_DCLOG=1.15 \
     DC_DOCKER_PLUGIN_SYSINFO=18.1 \
     DC_DOCKER_PLUGIN_TEMPLATEHELPER=2.8 \
     DC_RC_PATH=/var/www/dotclear/config.php \
